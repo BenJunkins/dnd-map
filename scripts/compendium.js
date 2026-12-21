@@ -38,9 +38,14 @@ export function parseCR(value) {
   if (typeof value === "number") return Number.isFinite(value) ? value : null;
   if (typeof value !== "string") return null;
   const text = value.trim();
+  if (!text) return null;
   if (text.includes("/")) {
-    const [num, den] = text.split("/").map(Number);
-    return den ? num / den : null;
+    const parts = text.split("/");
+    if (parts.length !== 2 || parts.some((part) => !part.trim())) return null;
+    const [num, den] = parts.map(Number);
+    if (!Number.isFinite(num) || !Number.isFinite(den) || !den) return null;
+    const ratio = num / den;
+    return Number.isFinite(ratio) ? ratio : null;
   }
   const parsed = Number(text);
   return Number.isFinite(parsed) ? parsed : null;

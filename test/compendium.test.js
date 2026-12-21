@@ -44,6 +44,11 @@ test("parseCR handles numbers, fractions and junk", () => {
   assert.equal(parseCR(null), null);
   assert.equal(parseCR(undefined), null);
   assert.equal(parseCR("not a cr"), null);
+  assert.equal(parseCR("0"), 0);
+  assert.equal(parseCR(" 1 / 4 "), 0.25);
+  for (const value of ["", "  ", "a/4", "/4", "1/", "1/0", "1/2/3", "Infinity/4", "1/Infinity"]) {
+    assert.equal(parseCR(value), null, value);
+  }
 });
 
 const goblin = (over = {}) => ({
